@@ -1,75 +1,103 @@
-
 "use client";
 
-import { usePathname } from "next/navigation";
-import Link from "next/link";
-import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-const ThemeToggle = dynamic(() => import("./ThemeToggle"), { ssr: false });
-
-const tabs = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Projects", href: "/projects" },
-  { name: "Services", href: "/services" },
+const navTabs = [
+  { name: "About", href: "#about", id: "about" },
+  { name: "Experience", href: "#experience", id: "experience" },
+  { name: "Projects", href: "#projects", id: "projects" },
+  { name: "Journey", href: "#journey", id: "journey" },
+  { name: "Contact", href: "#contact", id: "contact" },
 ];
 
 export default function Navbar() {
-  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeId, setActiveId] = useState("");
+
+  useEffect(() => {
+    const sections = navTabs
+      .map((tab) => document.getElementById(tab.id))
+      .filter(Boolean);
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <nav>
-      <div className="navbar-inner w-full max-w-6xl px-6 py-2 rounded-t-2xl mx-auto">
-        <div className="text-2xl font-extrabold tracking-tight flex items-center gap-2 select-none">
-          <span className="text-[var(--primary)]">&lt;Code</span>
-          <span className="text-zinc-900 dark:text-white">Crafted</span>
-          <span className="text-[var(--primary)]">/&gt;</span>
-        </div>
-        <button
-          type="button"
-          className="navbar-menu-button"
-          aria-expanded={menuOpen}
-          aria-controls="site-navigation"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-        <ul id="site-navigation" className={`navbar-menu${menuOpen ? " is-open" : ""}`}>
-          {tabs.map((tab) => (
-            <li key={tab.name}>
-              <Link
+    <nav className="ed-nav" aria-label="Primary navigation">
+      <div className="ed-nav-inner">
+        <a href="#home" onClick={closeMenu} className="ed-brand">
+          <span className="ed-brand-mark">KV.</span>
+          <span className="ed-brand-name hidden sm:inline">Kuldip Vasani</span>
+        </a>
+
+        <ul className="ed-nav-links">
+          {navTabs.map((tab) => (
+            <li key={tab.id}>
+              <a
                 href={tab.href}
-                onClick={closeMenu}
-                className={`text-base font-semibold px-2 py-1 rounded transition-colors duration-200
-                  ${pathname === tab.href
-                    ? "text-[var(--primary)]"
-                    : "text-zinc-900 dark:text-white hover:text-[var(--primary)] hover:bg-zinc-100 dark:hover:bg-zinc-800"}
-                `}
+                className={`ed-nav-link${activeId === tab.id ? " is-active" : ""}`}
               >
                 {tab.name}
-              </Link>
+              </a>
             </li>
           ))}
-          <li>
-            <Link
-              href="/contact"
-              onClick={closeMenu}
-              className="ml-4 px-5 py-2 rounded-full font-semibold text-white bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] shadow-lg hover:from-[var(--button-hover)] hover:to-[var(--secondary)] transition-all duration-200"
-            >
-              Contact
-            </Link>
-          </li>
-          <li>
-            <ThemeToggle />
-          </li>
         </ul>
+
+        <div className="ed-nav-actions">
+          <a href="#contact" className="ed-nav-cta">
+            Start a project <span aria-hidden="true">↗</span>
+          </a>
+          <button
+            type="button"
+            className="ed-menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-site-nav"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="mobile-site-nav"
+        className={`ed-mobile-drawer${menuOpen ? " is-open" : ""}`}
+      >
+        {navTabs.map((tab) => (
+          <a
+            key={tab.id}
+            href={tab.href}
+            onClick={closeMenu}
+            className="ed-mobile-link"
+          >
+            <span>{tab.name}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        ))}
+        <a href="#contact" onClick={closeMenu} className="ed-mobile-cta">
+          Start a project ↗
+        </a>
       </div>
     </nav>
   );

@@ -1,11 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
-  <title>CodeCrafted portfolio icon</title>
-  <defs>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#a259ff" />
-      <stop offset="1" stop-color="#38bdf8" />
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="#18122b" />
-  <path d="m25 20-13 12 13 12M39 20l13 12-13 12M36 14 28 50" fill="none" stroke="url(#accent)" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" />
+  <title>Kuldip Vasani portfolio icon</title>
+  <rect width="64" height="64" rx="12" fill="#111111" />
+  <rect x="3" y="3" width="58" height="58" rx="9" fill="none" stroke="#f4f3ee" stroke-opacity="0.18" stroke-width="1.5" />
+  <text
+    x="50%"
+    y="54%"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    fill="#f4f3ee"
+    font-family="Inter, Segoe UI, Arial, sans-serif"
+    font-size="24"
+    font-weight="800"
+    letter-spacing="-1.5"
+  >
+    KV.
+  </text>
 </svg>
